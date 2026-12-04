@@ -1,14 +1,6 @@
 class Solution:
     def numberGame(self, nums: List[int]) -> List[int]:
-        minHeap = list(nums)
-        heapq.heapify(minHeap)
-        ans = []
-        while minHeap:
-            aliceNum = heapq.heappop(minHeap)
-            if not minHeap:
-                ans.append(aliceNum)
-                break
-            bobNum = heapq.heappop(minHeap)
-            ans.append(bobNum)
-            ans.append(aliceNum)
-        return ans
+        nums.sort()
+        for i in range(0, len(nums), 2):
+            nums[i],nums[i+1] = nums[i+1],nums[i]
+        return nums
